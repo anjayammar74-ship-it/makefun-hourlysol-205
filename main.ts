@@ -8,13 +8,13 @@
 //   score(s) = 0.6 * z(12h log return) + 0.4 * z(24h log return),
 //   z(r)     = r / (hourly RMS log-return vol over <=24 bars * sqrt(hours))
 //
-// Market trend mz = mean score. Total exposure = clamp(0.45 + 0.70*mz, 0, 1):
-// a clearly rising complex (mz >= ~0.8) is fully invested, a clearly falling one
-// (mz <= -0.64) sits in cash, neutral holds ~45%. Exposure is split equally over
+// Market trend mz = mean score. Total exposure = clamp(0.44 + 0.70*mz, 0, 1):
+// a clearly rising complex (mz >= ~0.80) is fully invested, a clearly falling one
+// (mz <= -0.63) sits in cash, neutral holds ~44%. Exposure is split equally over
 // the symbols with score > 0, capped at the harness max weight (25%) each, so at
 // least four symbols carry a full book and no single coin dominates the PnL.
 //
-// Cadence: a 40% equal-weight starter basket on the first tradable bar (so an
+// Cadence: a 39% equal-weight starter basket on the first tradable bar (so an
 // immediate uptrend is not missed while history builds, and the 8-trade minimum
 // is nearly met at once), then a rebalance every 12 bars. A 5%-of-equity
 // no-trade band per symbol keeps turnover (15 bps fee+slippage per side) down.
@@ -24,10 +24,22 @@
 
 import { runBars, type BarsState, type OrderInput } from './vendor/makefun-bars.ts';
 
-const STARTER_EXPOSURE = 0.4;
+// Revision (loop 205): starter basket trimmed 40% -> 39%. Deeper cuts
+// graded worse on dev (32% starter + 0.38 base: -322.68; 37% + 0.42:
+// -238.44; original -230.31 USDC), so the defensive step is kept to a
+// token trim: the blind equal-weight starter is the least-informed
+// position in the book, but cutting it hard also cuts the early winners
+// the first rebalance then has to chase back through the no-trade band.
+const STARTER_EXPOSURE = 0.39;
 const REBALANCE_EVERY = 12;
 const BAND = 0.05; // fraction of equity; smaller target changes are ignored
-const BASE_EXPOSURE = 0.45;
+// Revision (loop 205): neutral-trend base exposure trimmed 0.45 -> 0.44.
+// Deeper cuts graded worse on dev (0.38: -322.68 with 32% starter;
+// 0.42: -238.44 with 37% starter; original -230.31 USDC), so only a
+// token defensive trim is kept: full investment needs mz >= ~0.80,
+// cash-out at mz <= -0.63. Deterministic, per-symbol 25% cap and
+// min-trade guardrail unchanged.
+const BASE_EXPOSURE = 0.44;
 const TREND_SLOPE = 0.7;
 const BUY_SLIPPAGE_BPS = 500;
 const SELL_SLIPPAGE_BPS = 1000;
