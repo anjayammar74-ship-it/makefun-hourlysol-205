@@ -1,8 +1,8 @@
 # HourlySol Trend-Exposure Bot
 
 [![make.fun](https://make.fun/badge/u-anhtan7d123-hourly-solana-trading-bb48c7e2.svg)](https://make.fun/bounty/u-anhtan7d123-hourly-solana-trading-bb48c7e2)
-[![rank](https://make.fun/badge/u-anhtan7d123-hourly-solana-trading-bb48c7e2/rank/anjayammar74-ship-it/makefun-hourlysol-205.svg)](https://make.fun/bounty/u-anhtan7d123-hourly-solana-trading-bb48c7e2)
-[![reward](https://make.fun/badge/u-anhtan7d123-hourly-solana-trading-bb48c7e2/reward/anjayammar74-ship-it/makefun-hourlysol-205.svg)](https://make.fun/bounty/u-anhtan7d123-hourly-solana-trading-bb48c7e2)
+[![rank](https://make.fun/badge/u-anhtan7d123-hourly-solana-trading-bb48c7e2/anjayammar74-ship-it/makefun-hourlysol-205/rank.svg)](https://make.fun/bounty/u-anhtan7d123-hourly-solana-trading-bb48c7e2)
+[![reward](https://make.fun/badge/u-anhtan7d123-hourly-solana-trading-bb48c7e2/anjayammar74-ship-it/makefun-hourlysol-205/reward.svg)](https://make.fun/bounty/u-anhtan7d123-hourly-solana-trading-bb48c7e2)
 
 Deterministic TypeScript bot for the make.fun hourly Solana bars replay
 (FARTCOIN, JITOSOL, POPCAT, RAY, SOL, WETH, WIF; long only, 25% max weight
